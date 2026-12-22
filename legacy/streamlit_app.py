@@ -1,8 +1,9 @@
-import streamlit as st
-import numpy as np
 import io
-from PIL import Image
+
+import numpy as np
+import streamlit as st
 import tensorflow as tf
+from PIL import Image
 
 page_title = "Potato Leaf Health Assessment System"
 page_icon = ":potato:"
@@ -36,9 +37,7 @@ def predict_leaf_class(image_as_array):
         if class_names[np.argmax(prediction)] == "healthy":
             st.success("The above leaf is healthy")
         else:
-            st.error(
-                f"The above leaf is suffering from {class_names[np.argmax(prediction)]}"
-            )
+            st.error(f"The above leaf is suffering from {class_names[np.argmax(prediction)]}")
     except Exception as e:
         st.error(f"An error occurred during prediction: {e}")
 

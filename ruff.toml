@@ -1,0 +1,17 @@
+line-length = 100
+target-version = "py312"
+src = ["backend", "ml/src"]
+extend-exclude = ["backend/migrations/versions", "legacy", "*.ipynb"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4", "SIM", "RUF", "PT"]
+ignore = ["RUF001", "RUF002"]
+
+[lint.isort]
+known-first-party = ["app", "potato_ml", "tests"]
+known-third-party = ["alembic"]
+
+[lint.per-file-ignores]
+"backend/tests/*" = ["S101", "S105", "S106", "S311"]
+"ml/scripts/*" = ["E402"]
+"ml/src/potato_ml/runtime.py" = ["E402"]

@@ -1,4 +1,39 @@
+# Datasets (never committed - see docs/DATASET.md)
 Data/
+data/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+ml/runs/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+
+# Local files kept out of the repository by the original project
 /fastapi.py
 /code.ipynb
-/.ipynb_checkpoints
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
