@@ -9,7 +9,7 @@ export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:800
   /\/+$/,
   "",
 );
-export const REPO_URL = "https://github.com/razanaqvi14/potato-leaf-health-assessment-system";
+export const REPO_URL = "https://github.com/razanaqvi14/BlightLens";
 
 export const NAV = [
   { href: "/how-it-works/", label: "How it works" },

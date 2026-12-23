@@ -3,7 +3,9 @@
 BlightLens looks at a photo of a potato leaf and tells early blight, late blight and healthy leaves apart. It
 shows how sure it is, where it looked, and says so when it cannot tell.
 
-[![CI](https://github.com/razanaqvi14/potato-leaf-health-assessment-system/actions/workflows/ci.yml/badge.svg)](https://github.com/razanaqvi14/potato-leaf-health-assessment-system/actions/workflows/ci.yml)
+[![CI](https://github.com/razanaqvi14/BlightLens/actions/workflows/ci.yml/badge.svg)](https://github.com/razanaqvi14/BlightLens/actions/workflows/ci.yml)
+
+**Live:** <https://blightlens.onrender.com>
 
 ![Result for a leaf with late blight](docs/images/analysis.png)
 
