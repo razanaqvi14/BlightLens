@@ -1,0 +1,35 @@
+# Local development: PostgreSQL and the API.
+#   docker compose up --build        then: cd frontend && npm run dev
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: blightlens
+      POSTGRES_PASSWORD: local-development-only
+      POSTGRES_DB: blightlens
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blightlens"]
+      interval: 3s
+      retries: 20
+
+  migrate:
+    build: ./backend
+    command: ["alembic", "upgrade", "head"]
+    environment: &api-environment
+      DATABASE_URL: postgresql://blightlens:local-development-only@db:5432/blightlens
+      CORS_ORIGINS: http://localhost:3000
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    build: ./backend
+    environment: *api-environment
+    ports: ["127.0.0.1:8000:8000"]
+    mem_limit: 512m # the size of a free Render instance
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  db:

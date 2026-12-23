@@ -12,6 +12,8 @@ known-first-party = ["app", "potato_ml", "tests"]
 known-third-party = ["alembic"]
 
 [lint.per-file-ignores]
+"ml/scripts/write_model_card.py" = ["E501"] # long lines of Markdown text
 "backend/tests/*" = ["S101", "S105", "S106", "S311"]
 "ml/scripts/*" = ["E402"]
+"backend/scripts/*" = ["S603", "S607"] # developer tool that calls Docker
 "ml/src/potato_ml/runtime.py" = ["E402"]

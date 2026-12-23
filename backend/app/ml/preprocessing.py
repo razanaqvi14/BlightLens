@@ -87,3 +87,11 @@ def to_model_input(region: Image.Image) -> np.ndarray:
 def preprocess(image: Image.Image) -> np.ndarray:
     """Full pipeline: decoded image in, network-ready batch out."""
     return to_model_input(to_training_format(image))
+
+
+def plant_fraction(region: Image.Image) -> float:
+    """Share of pixels whose hue and saturation are typical of leaf tissue (yellow to green)."""
+    hsv = np.asarray(region.convert("HSV"))
+    hue, saturation, value = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    # Pillow scales hue to 0-255: 28..128 is roughly 40 to 180 degrees.
+    return float(((hue >= 28) & (hue <= 128) & (saturation >= 38) & (value >= 25)).mean())
