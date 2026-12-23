@@ -115,6 +115,14 @@ test("unknown addresses show the custom 404 page", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nothing grows here");
 });
 
+test("pages are served with the security headers of the blueprint", async ({ request }) => {
+  const headers = (await request.get("/")).headers();
+  expect(headers["content-security-policy"]).toContain("default-src 'self'");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["permissions-policy"]).toContain("camera=(self)");
+});
+
 test("search engine files are static", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const path of PAGES) expect(sitemap).toContain(`${path}</loc>`);
