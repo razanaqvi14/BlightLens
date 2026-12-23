@@ -55,7 +55,7 @@ Details and decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 <!-- model:start (written by ml/scripts/write_model_card.py) -->
 A convolutional network with 323,243 parameters, trained on PlantVillage photos of
 early blight, late blight and healthy leaves. On 324 photos of leaves it had never seen, it
-reaches **96.3% accuracy** and a macro F1 of 0.927. These are photos of
+reaches **96.6% accuracy** and a macro F1 of 0.941. These are photos of
 single leaves on a table. Field photos were not tested and will be harder.
 
 The original model of this project partly recognised the table instead of the disease. The new one was trained
@@ -63,9 +63,9 @@ with swapped backgrounds:
 
 | Shortcut test, same 324 photos | Original model | BlightLens model |
 | --- | --- | --- |
-| Correct with a new background (higher is better) | 74.4% | 97.5% |
+| Correct with a new background (higher is better) | 74.4% | 96.9% |
 | Correct with the leaf painted out (near 46.9% is good) | 60.5% | 46.9% |
-| Heatmap weight on the leaf (leaf area: 54.0%) | 49.1% | 60.6% |
+| Heatmap weight on the leaf (leaf area: 54.0%) | 49.1% | 59.7% |
 <!-- model:end -->
 
 Full results and limits: [docs/ML_MODEL_CARD.md](docs/ML_MODEL_CARD.md). The two original Keras models are
@@ -142,6 +142,7 @@ Free on Render and Neon with the included [render.yaml](render.yaml). Step by st
 
 - The model knows three classes. Any other disease, plant or object still gets one of them or "unsure".
 - It was trained on single leaves photographed on a table. There is no measurement for field photos.
+- It is cautious: it answers "Not sure" for some clear photos too, most often in poor light.
 - There are only 38 healthy leaves in the dataset, so results for that class are the least certain.
 - The free server sleeps after 15 minutes. The first analysis then takes about a minute.
 

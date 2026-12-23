@@ -1,4 +1,4 @@
-# Model card: BlightLens 2.0.0
+# Model card: BlightLens 2.1.0
 
 <!-- Written by ml/scripts/write_model_card.py from ml/reports. Do not edit numbers by hand. -->
 
@@ -8,9 +8,16 @@
 - **Type:** convolutional network trained from scratch. Five convolutions with batch normalisation, global
   average pooling, one softmax layer. 323,243 parameters,
   1.3 MB as ONNX.
-- **Result on held-out leaves:** 96.3% accuracy (95% interval 93.6% to
-  97.9%), macro F1 0.927, 324 photos of 81 leaves.
+- **Result on held-out leaves:** 96.6% accuracy (95% interval 94.0% to
+  98.1%), macro F1 0.941, 324 photos of 81 leaves.
 - **Not measured:** photos taken in a field. Expect lower accuracy there.
+
+## Changes
+
+- **2.1.0:** blur added to training. Version 2.0.0 was right for only 49% of strongly blurred validation photos,
+  2.1.0 for 95%. In return it answers "Not sure" more often, and on darkened validation photos it is
+  1.2 percentage points less accurate (91.7% instead of 92.9%).
+- **2.0.0:** new network with global average pooling, trained with swapped backgrounds.
 
 ## Intended use
 
@@ -37,18 +44,18 @@ training, evaluation and the API: [preprocessing.py](../backend/app/ml/preproces
 
 | Class | Precision | Recall | F1 | Photos |
 | --- | --- | --- | --- | --- |
-| Early blight | 95.6% | 100.0% | 97.7% | 152 |
-| Late blight | 100.0% | 93.4% | 96.6% | 152 |
-| Healthy | 78.3% | 90.0% | 83.7% | 20 |
+| Early blight | 96.8% | 99.3% | 98.1% | 152 |
+| Late blight | 98.0% | 94.7% | 96.3% | 152 |
+| Healthy | 85.7% | 90.0% | 87.8% | 20 |
 
-Weighted F1 0.963. Expected calibration error
-2.5%.
+Weighted F1 0.966. Expected calibration error
+1.7%.
 
 | Actual \ predicted | Early blight | Late blight | Healthy |
 | --- | --- | --- | --- |
-| Early blight | 152 | 0 | 0 |
-| Late blight | 5 | 142 | 5 |
-| Healthy | 2 | 0 | 18 |
+| Early blight | 151 | 1 | 0 |
+| Late blight | 5 | 144 | 3 |
+| Healthy | 0 | 2 | 18 |
 
 The interval treats photos as independent. Photos of one leaf are not, so the real uncertainty is larger,
 most of all for healthy leaves.
@@ -57,11 +64,11 @@ most of all for healthy leaves.
 
 | Change to the test photos | Accuracy |
 | --- | --- |
-| 40% darker | 94.4% |
-| 40% brighter | 92.9% |
-| Blurred | 52.2% |
-| Rotated by 90° | 96.0% |
-| Photo taken from further away | 95.1% |
+| 40% darker | 96.6% |
+| 40% brighter | 95.7% |
+| Blurred | 96.6% |
+| Rotated by 90° | 95.7% |
+| Photo taken from further away | 97.8% |
 
 ## Shortcut test: leaf or background?
 
@@ -70,20 +77,20 @@ disease. Three checks show whether it does:
 
 | Shortcut test, same 324 photos | Original model | BlightLens model |
 | --- | --- | --- |
-| Correct with a new background (higher is better) | 74.4% | 97.5% |
+| Correct with a new background (higher is better) | 74.4% | 96.9% |
 | Correct with the leaf painted out (near 46.9% is good) | 60.5% | 46.9% |
-| Heatmap weight on the leaf (leaf area: 54.0%) | 49.1% | 60.6% |
+| Heatmap weight on the leaf (leaf area: 54.0%) | 49.1% | 59.7% |
 
 The original model may have seen part of these photos in training, which works in its favour.
-To counter the shortcut, 70% of the training photos got a new synthetic background, and weights were
-selected on validation photos with original and with swapped backgrounds.
+To counter the shortcut, 70% of the training photos got a new synthetic background. Half of them were also
+blurred. Weights were selected on validation photos: original, with swapped backgrounds, and blurred.
 
 ## When the model is unsure
 
-Below a score of **0.90** the app shows "Not sure". The value is the
+Below a score of **0.99** the app shows "Not sure". The value is the
 lowest value at which accepted validation predictions are >= 99% correct (searched 0.50-0.99), using original and swapped backgrounds. On the test split it accepts
-92.6% of photos and is right for 99.7% of them. It
-flags 11 of 12 errors.
+84.0% of photos and is right for 100.0% of them. It
+flags 11 of 11 errors.
 
 A score is not a probability of disease. A photo without a potato leaf can still get a high score.
 
@@ -98,8 +105,8 @@ differentiation. It shows what raised the winning score, at a coarse resolution.
 | --- | --- | --- |
 | Photos compared | 2152 | 2152 |
 | Same label | 100.0% | 100.0% |
-| Largest score difference | 2.1e-06 | 1.2e-06 |
-| Largest heatmap difference | 5.1e-06 | 9.5e-07 |
+| Largest score difference | 2.1e-06 | 6.0e-07 |
+| Largest heatmap difference | 5.1e-06 | 1.0e-06 |
 | Parameters | 6,647,363 | 323,243 |
 | Size of the Keras file | 79.8 MB | 1.4 MB |
 

@@ -106,6 +106,13 @@ def main() -> None:
     } leaves.
 - **Not measured:** photos taken in a field. Expect lower accuracy there.
 
+## Changes
+
+- **2.1.0:** blur added to training. Version 2.0.0 was right for only 49% of strongly blurred validation photos,
+  2.1.0 for 95%. In return it answers "Not sure" more often, and on darkened validation photos it is
+  1.2 percentage points less accurate (91.7% instead of 92.9%).
+- **2.0.0:** new network with global average pooling, trained with swapped backgrounds.
+
 ## Intended use
 
 Learning, demonstration, and a first hint about what to look at. Not for treatment or harvest decisions, not
@@ -156,8 +163,8 @@ disease. Three checks show whether it does:
 {comparison}
 
 The original model may have seen part of these photos in training, which works in its favour.
-To counter the shortcut, 70% of the training photos got a new synthetic background, and weights were
-selected on validation photos with original and with swapped backgrounds.
+To counter the shortcut, 70% of the training photos got a new synthetic background. Half of them were also
+blurred. Weights were selected on validation photos: original, with swapped backgrounds, and blurred.
 
 ## When the model is unsure
 

@@ -50,6 +50,26 @@ flowchart LR
 | In-memory rate limiting | Correct for a single process and needs no extra service. It must move to a shared store before scaling out. |
 | No accounts | Nothing in the product needs an identity. History stays in the browser. |
 
+## Measured on a free-sized server
+
+Container with 512 MB and 0.1 CPU, the limits of a free Render instance, on a desktop from 2012
+(Intel i5-3470), model 2.1.0. Repeat it with
+[benchmark_container.py](../backend/scripts/benchmark_container.py). Render's processors will differ.
+
+| | |
+|---|---:|
+| Memory after start | 119 MB |
+| Highest process memory, including 24-megapixel photos and 4 parallel requests | 219 MB |
+| Highest container memory, including file cache | 314 MB |
+| Loading the model | 0.6 s |
+| Start of the container until the model is ready | about 39 s |
+| Inference (median) | 97 ms |
+| Whole request without / with heatmap (median) | 0.25 s / 0.60 s |
+| 24-megapixel photo, baseline / progressive JPEG | 2.6 s / 7.8 s |
+
+The original TensorFlow setup was not measured in this container. Photos over 20 megapixels are normally shrunk in
+the browser before the upload.
+
 ## Database
 
 ```mermaid

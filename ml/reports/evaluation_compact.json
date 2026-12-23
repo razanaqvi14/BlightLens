@@ -14,34 +14,34 @@
   },
   "validation": {
     "samples": 324,
-    "accuracy": 0.9722222222222222,
+    "accuracy": 0.9691358024691358,
     "accuracy_95ci_image_level": [
-      0.948058889151843,
-      0.9853186931928014
+      0.9441264985714146,
+      0.9831505766990818
     ],
     "macro": {
-      "precision": 0.9410735211310475,
-      "recall": 0.9799668089141774,
-      "f1-score": 0.9586523842731962,
+      "precision": 0.939047619047619,
+      "recall": 0.9778330962541489,
+      "f1-score": 0.9564618826363794,
       "support": 324.0
     },
     "weighted": {
-      "precision": 0.9738397637619967,
-      "recall": 0.9722222222222222,
-      "f1-score": 0.9725730709044335,
+      "precision": 0.9711463844797177,
+      "recall": 0.9691358024691358,
+      "f1-score": 0.9695277793711798,
       "support": 324.0
     },
     "per_class": {
       "Potato___Early_blight": {
-        "precision": 0.9932885906040269,
-        "recall": 0.9736842105263158,
-        "f1-score": 0.9833887043189369,
+        "precision": 1.0,
+        "recall": 0.9605263157894737,
+        "f1-score": 0.9798657718120806,
         "support": 152.0
       },
       "Potato___Late_blight": {
-        "precision": 0.9727891156462585,
-        "recall": 0.9662162162162162,
-        "f1-score": 0.9694915254237289,
+        "precision": 0.96,
+        "recall": 0.972972972972973,
+        "f1-score": 0.9664429530201343,
         "support": 148.0
       },
       "Potato___healthy": {
@@ -53,13 +53,13 @@
     },
     "confusion_matrix": [
       [
-        148,
-        4,
+        146,
+        6,
         0
       ],
       [
-        1,
-        143,
+        0,
+        144,
         4
       ],
       [
@@ -68,7 +68,7 @@
         24
       ]
     ],
-    "expected_calibration_error": 0.011675161344033737,
+    "expected_calibration_error": 0.023198138784479225,
     "class_distribution": {
       "Potato___Early_blight": 152,
       "Potato___Late_blight": 148,
@@ -77,61 +77,61 @@
   },
   "test": {
     "samples": 324,
-    "accuracy": 0.9629629629629629,
+    "accuracy": 0.9660493827160493,
     "accuracy_95ci_image_level": [
-      0.9363873660341757,
-      0.9786886950880247
+      0.9402377200935121,
+      0.9809388481028363
     ],
     "macro": {
-      "precision": 0.9128611794731566,
-      "recall": 0.9447368421052631,
-      "f1-score": 0.9268958860993984,
+      "precision": 0.9348944706087563,
+      "recall": 0.9469298245614035,
+      "f1-score": 0.9405929877828075,
       "support": 324.0
     },
     "weighted": {
-      "precision": 0.9659270062150384,
-      "recall": 0.9629629629629629,
-      "f1-score": 0.9634348646739166,
+      "precision": 0.9665710538726412,
+      "recall": 0.9660493827160493,
+      "f1-score": 0.9660739611252162,
       "support": 324.0
     },
     "per_class": {
       "Potato___Early_blight": {
-        "precision": 0.9559748427672956,
-        "recall": 1.0,
-        "f1-score": 0.977491961414791,
+        "precision": 0.967948717948718,
+        "recall": 0.993421052631579,
+        "f1-score": 0.9805194805194806,
         "support": 152.0
       },
       "Potato___Late_blight": {
-        "precision": 1.0,
-        "recall": 0.9342105263157895,
-        "f1-score": 0.9659863945578231,
+        "precision": 0.9795918367346939,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.9632107023411371,
         "support": 152.0
       },
       "Potato___healthy": {
-        "precision": 0.782608695652174,
+        "precision": 0.8571428571428571,
         "recall": 0.9,
-        "f1-score": 0.8372093023255814,
+        "f1-score": 0.8780487804878049,
         "support": 20.0
       }
     },
     "confusion_matrix": [
       [
-        152,
-        0,
+        151,
+        1,
         0
       ],
       [
         5,
-        142,
-        5
+        144,
+        3
       ],
       [
-        2,
         0,
+        2,
         18
       ]
     ],
-    "expected_calibration_error": 0.02453067806767824,
+    "expected_calibration_error": 0.01686711443795098,
     "class_distribution": {
       "Potato___Early_blight": 152,
       "Potato___Late_blight": 152,
@@ -139,37 +139,37 @@
     }
   },
   "uncertainty": {
-    "threshold": 0.9,
+    "threshold": 0.99,
     "rule": "lowest value at which accepted validation predictions are >= 99% correct (searched 0.50-0.99)",
-    "validation_coverage": 0.933641975308642,
-    "validation_accepted_accuracy": 0.9900826446280991,
+    "validation_coverage": 0.7592592592592593,
+    "validation_accepted_accuracy": 1.0,
     "test": {
-      "coverage": 0.9259259259259259,
-      "accepted_accuracy": 0.9966666666666667,
-      "errors": 12,
+      "coverage": 0.8395061728395061,
+      "accepted_accuracy": 1.0,
+      "errors": 11,
       "errors_flagged_uncertain": 11
     }
   },
   "shortcut_test": {
     "leaf_removed_accuracy": 0.4691358024691358,
     "majority_class_share": 0.4691358024691358,
-    "new_background_accuracy": 0.9753086419753086,
-    "heatmap_share_on_leaf": 0.6055527917212911,
+    "new_background_accuracy": 0.9691358024691358,
+    "heatmap_share_on_leaf": 0.5974553457840726,
     "leaf_share_of_image": 0.5400678364583004,
     "photos_with_a_heatmap": 324
   },
   "robustness_test_accuracy": {
-    "darker_40pct": 0.9444444444444444,
-    "brighter_40pct": 0.9290123456790124,
-    "gaussian_blur_r2": 0.5216049382716049,
-    "rotated_90": 0.9598765432098766,
-    "leaf_60pct_of_frame": 0.9506172839506173
+    "darker_40pct": 0.9660493827160493,
+    "brighter_40pct": 0.9567901234567902,
+    "gaussian_blur_r2": 0.9660493827160493,
+    "rotated_90": 0.9567901234567902,
+    "leaf_60pct_of_frame": 0.9783950617283951
   },
   "latency": {
-    "prediction_median_ms": 6.74,
-    "prediction_p95_ms": 8.95,
-    "with_gradcam_median_ms": 6.6,
-    "with_gradcam_p95_ms": 7.91,
+    "prediction_median_ms": 6.3,
+    "prediction_p95_ms": 7.67,
+    "with_gradcam_median_ms": 6.03,
+    "with_gradcam_p95_ms": 6.61,
     "environment": "development desktop, 1 thread, ONNX Runtime CPU"
   }
 }
