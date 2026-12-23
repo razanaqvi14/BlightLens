@@ -1,0 +1,44 @@
+{
+  "name": "blightlens-web",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "node scripts/serve-static.mjs",
+    "lint": "eslint .",
+    "format": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "7.0.26",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.95.0",
+    "next": "16.5.3",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
+    "tailwind-merge": "3.7.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "prettier": "3.10.3",
+    "prettier-plugin-tailwindcss": "^0.7",
+    "tailwindcss": "4.3.5",
+    "typescript": "~6.0"
+  }
+}

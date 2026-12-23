@@ -1,0 +1,26 @@
+[
+  {
+    "key": "early_blight",
+    "name": "Early blight",
+    "src": "/samples/early-blight.jpg",
+    "heatmap": "/samples/early-blight-heatmap.png",
+    "confidence": 0.999991,
+    "dataset_file": "Potato___Early_blight/ee8df9d4-1893-49a4-b2e9-aee2b1e85ca0___RS_Early.B 6926.JPG"
+  },
+  {
+    "key": "late_blight",
+    "name": "Late blight",
+    "src": "/samples/late-blight.jpg",
+    "heatmap": "/samples/late-blight-heatmap.png",
+    "confidence": 0.997437,
+    "dataset_file": "Potato___Late_blight/33fa45a7-e6ff-4e75-9c6e-28570fdfedb6___RS_LB 3054.JPG"
+  },
+  {
+    "key": "healthy",
+    "name": "Healthy",
+    "src": "/samples/healthy.jpg",
+    "heatmap": "/samples/healthy-heatmap.png",
+    "confidence": 0.999076,
+    "dataset_file": "Potato___healthy/5e19b1f4-fd65-4c4d-bcd2-18c8c519eddb___RS_HL 1965.JPG"
+  }
+]
