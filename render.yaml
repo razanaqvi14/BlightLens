@@ -1,0 +1,72 @@
+# Render Blueprint: free API (512 MB, 0.1 CPU) and free static website.
+# Values marked "sync: false" are asked for in the Render dashboard. See docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: blightlens-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    # Free services have no pre-deploy step, so migrations run in the build. A wrong database
+    # URL then fails the deploy visibly, and cold starts stay fast.
+    buildCommand: pip install --no-cache-dir -r requirements.txt && python -m app.db.migrate
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-proxy-headers --no-access-log
+    healthCheckPath: /health/ready
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths: [backend/**, render.yaml]
+      ignoredPaths: [backend/tests/**]
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_DIRECT
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+
+  - type: web
+    name: blightlens
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths: [frontend/**, render.yaml]
+      ignoredPaths: [frontend/tests/**]
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        # Next.js static pages need inline scripts; there is no server that could issue nonces.
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(self), microphone=(), geolocation=()
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
