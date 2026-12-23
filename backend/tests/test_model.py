@@ -1,6 +1,8 @@
 """Integration tests with the deployed model and real, held-out leaves."""
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -71,3 +73,10 @@ def test_website_shows_the_deployed_model_card():
     if not WEBSITE_CARD.exists():
         pytest.skip("frontend is not part of this checkout")
     assert json.loads(WEBSITE_CARD.read_text()) == json.loads(CARD_PATH.read_text())
+
+
+def test_runtime_telemetry_is_switched_off_before_import():
+    code = "import app.ml.classifier, os; print(os.environ['ORT_DISABLE_TELEMETRY'])"
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    assert result.stdout.strip() == "1"
+    assert "telemetry" not in result.stderr.lower()

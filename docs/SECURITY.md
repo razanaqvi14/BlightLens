@@ -22,6 +22,8 @@
 - **SQL** goes through SQLAlchemy with bound parameters only.
 - **Admin analytics** need a bearer key, compared in constant time. Without a configured key the route
   returns 404. It returns aggregates only.
+- **No telemetry:** ONNX Runtime would send usage events to Microsoft by default. The API switches this off
+  before the library loads, and a test checks it.
 - **Logs** are JSON and contain no addresses, photos or comments.
 
 ## Website

@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"  # must be set before the import
 
 import numpy as np
 import onnxruntime as ort
