@@ -65,9 +65,12 @@ Migrations run on their own at the end of the API build. The log shows `Database
    ```
 
 5. **Rate limit per visitor.** The Blueprint reads the client address from `CF-Connecting-IP`. Render does not
-   document this header, so test it. Run the command below. It sends 14 empty predictions with a forged
-   address. The last ones must answer `429`. If all answer `422`, the header can be forged: delete
-   `CLIENT_IP_HEADER` in Render. All visitors then share one limit, so raise `PREDICT_RATE_PER_MINUTE` to 60.
+   document this header, so test it. The command below sends 14 empty predictions with a forged address.
+   - All answer `403`: forged headers are refused before they reach the API. This is the good result, seen on
+     Render on 23 December 2026.
+   - The last ones answer `429`: also good, the forged address is ignored.
+   - All answer `422`: the header can be forged. Delete `CLIENT_IP_HEADER` in Render. All visitors then share
+     one limit, so raise `PREDICT_RATE_PER_MINUTE` to 60.
 
    ```powershell
    1..14 | ForEach-Object { curl.exe -s -o NUL -w "%{http_code} " -X POST -H "CF-Connecting-IP: 10.0.0.$_" https://<api>/api/v1/predict }
@@ -110,6 +113,7 @@ Migrations run on their own at the end of the API build. The log shows `Database
 | Symptom | Cause and fix |
 |---|---|
 | "The analysis server is waking up" for about a minute | Normal on the free plan. The page continues on its own. |
+| The API address shows a short JSON message instead of a page | Normal. Visitors use the website address, the API works behind it. |
 | "Not reachable", although `/health/ready` works in a new tab | `CORS_ORIGINS` does not match the website address exactly. No slash at the end, `https`, right suffix. |
 | The website calls `localhost:8000` | `NEXT_PUBLIC_API_URL` was missing during the build. Set it and rebuild. |
 | API build fails at the migration | The database URL is wrong or incomplete. Copy it from Neon again, including `?sslmode=require`. |

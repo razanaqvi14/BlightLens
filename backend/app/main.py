@@ -62,6 +62,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.write_limiter = RateLimiter(settings.write_rate_per_minute)
 
     install_error_handlers(app)
+
+    @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+    def welcome() -> dict[str, str | None]:
+        return {
+            "name": app.title,
+            "message": "This is the API behind the BlightLens website. It is up and running.",
+            "website": next(iter(settings.allowed_origins), None),
+            "documentation": "/docs",
+            "status": "/health/ready",
+        }
+
     app.include_router(health.router)
     app.include_router(router)
     app.add_middleware(RequestGuardMiddleware, settings=settings)

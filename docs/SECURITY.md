@@ -36,9 +36,9 @@ Static files only. Headers are set in [render.yaml](../render.yaml): Content-Sec
 - `script-src` allows inline scripts, because a static Next.js export needs them. The site shows no
   user-generated HTML.
 - Render does not document which header holds the client address. The Blueprint uses
-  `CF-Connecting-IP`, because Render's traffic passes through Cloudflare. If a client could forge it,
-  the per-client limit could be avoided, but the limit for the whole service still applies. Check it
-  after deployment (see [DEPLOYMENT.md](DEPLOYMENT.md)).
+  `CF-Connecting-IP`, because Render's traffic passes through Cloudflare. On the live service, requests with
+  a forged header were refused with 403 (23 December 2026). If that ever changes, the limit for the whole
+  service still applies. [DEPLOYMENT.md](DEPLOYMENT.md) describes the check.
 - **Open advisory:** Pillow 13.0.0 is affected by CVE-2026-137940 and no fixed release existed on
   23 December 2026. The crash needs a TIFF image and Pillow's `ImageMath` module. The API rejects TIFF and
   does not use `ImageMath`, so it is not reachable here. CI ignores only this ID. Update Pillow and

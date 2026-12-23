@@ -4,6 +4,7 @@ Base URL: `http://localhost:8000` locally. Interactive documentation: `/docs`.
 
 | Method | Path | Purpose |
 |---|---|---|
+| GET | `/` | Welcome message with links to the website and documentation |
 | GET | `/health/live` | The process is running |
 | GET | `/health/ready` | The model is loaded and predictions work |
 | POST | `/api/v1/predict` | Classify one photo |

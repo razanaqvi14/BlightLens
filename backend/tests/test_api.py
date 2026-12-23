@@ -18,6 +18,14 @@ def test_health(client):
     assert ready["database"] == "not_configured"
 
 
+def test_root_address_points_to_website_and_documentation(client):
+    body = client.get("/").json()
+    assert body["website"] == ORIGIN
+    for link in (body["documentation"], body["status"]):
+        assert client.get(link).status_code == 200
+    assert client.head("/").status_code == 200
+
+
 @pytest.mark.parametrize("path", FIXTURES, ids=lambda p: p.stem)
 def test_prediction_of_a_real_leaf(client, path):
     response = post_image(client, path.read_bytes(), "photo.jpg")
