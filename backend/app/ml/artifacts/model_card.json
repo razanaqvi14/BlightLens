@@ -1,0 +1,271 @@
+{
+  "version": "2.0.0",
+  "labels": [
+    "early_blight",
+    "late_blight",
+    "healthy"
+  ],
+  "display_names": {
+    "early_blight": "Early blight",
+    "late_blight": "Late blight",
+    "healthy": "Healthy"
+  },
+  "dataset_labels": {
+    "early_blight": "Potato___Early_blight",
+    "late_blight": "Potato___Late_blight",
+    "healthy": "Potato___healthy"
+  },
+  "trained_at": "2026-12-22",
+  "artifact": {
+    "format": "ONNX (float32)",
+    "sha256": "a849f34c857ecc09f58edafa8ac466224d5b8e31d396e45ec385a34814c315d7",
+    "bytes": 1290173,
+    "parameters": 323243
+  },
+  "input": {
+    "width": 180,
+    "height": 180,
+    "channels": "RGB",
+    "range": "0-255, scaled inside the network"
+  },
+  "data": {
+    "images": {
+      "test": 324,
+      "val": 324,
+      "train": 1504
+    },
+    "leaves": {
+      "test": 81,
+      "val": 81,
+      "train": 376
+    },
+    "protocol": "70/15/15 split grouped by physical leaf, stratified by class"
+  },
+  "metrics": {
+    "accuracy": 0.9629629629629629,
+    "accuracy_95ci_image_level": [
+      0.9363873660341757,
+      0.9786886950880247
+    ],
+    "macro_f1": 0.9268958860993984,
+    "weighted_f1": 0.9634348646739166,
+    "expected_calibration_error": 0.02453067806767824,
+    "per_class": {
+      "early_blight": {
+        "precision": 0.9559748427672956,
+        "recall": 1.0,
+        "f1": 0.977491961414791,
+        "support": 152
+      },
+      "late_blight": {
+        "precision": 1.0,
+        "recall": 0.9342105263157895,
+        "f1": 0.9659863945578231,
+        "support": 152
+      },
+      "healthy": {
+        "precision": 0.782608695652174,
+        "recall": 0.9,
+        "f1": 0.8372093023255814,
+        "support": 20
+      }
+    },
+    "confusion_matrix": [
+      [
+        152,
+        0,
+        0
+      ],
+      [
+        5,
+        142,
+        5
+      ],
+      [
+        2,
+        0,
+        18
+      ]
+    ]
+  },
+  "robustness_test_accuracy": {
+    "darker_40pct": 0.9444444444444444,
+    "brighter_40pct": 0.9290123456790124,
+    "gaussian_blur_r2": 0.5216049382716049,
+    "rotated_90": 0.9598765432098766,
+    "leaf_60pct_of_frame": 0.9506172839506173
+  },
+  "shortcut_test": {
+    "leaf_removed_accuracy": 0.4691358024691358,
+    "majority_class_share": 0.4691358024691358,
+    "new_background_accuracy": 0.9753086419753086,
+    "heatmap_share_on_leaf": 0.6055527917212911,
+    "leaf_share_of_image": 0.5400678364583004,
+    "photos_with_a_heatmap": 324
+  },
+  "original_model": {
+    "shortcut_test": {
+      "leaf_removed_accuracy": 0.6049382716049383,
+      "majority_class_share": 0.4691358024691358,
+      "new_background_accuracy": 0.7438271604938271,
+      "heatmap_share_on_leaf": 0.4913085579274245,
+      "leaf_share_of_image": 0.5400721036173679,
+      "photos_with_a_heatmap": 324
+    }
+  },
+  "uncertainty": {
+    "threshold": 0.9,
+    "rule": "lowest value at which accepted validation predictions are >= 99% correct (searched 0.50-0.99)",
+    "validation_coverage": 0.933641975308642,
+    "validation_accepted_accuracy": 0.9900826446280991,
+    "test": {
+      "coverage": 0.9259259259259259,
+      "accepted_accuracy": 0.9966666666666667,
+      "errors": 12,
+      "errors_flagged_uncertain": 11
+    }
+  },
+  "input_limits": {
+    "min_brightness": 66.3,
+    "max_brightness": 191.2,
+    "min_plant_fraction": 0.115,
+    "rule": "training minimum and maximum brightness with a margin (x0.8, x1.15); half of the 0.5th percentile of the share of leaf-coloured pixels"
+  },
+  "latency": {
+    "prediction_median_ms": 6.74,
+    "prediction_p95_ms": 8.95,
+    "with_gradcam_median_ms": 6.6,
+    "with_gradcam_p95_ms": 7.91,
+    "environment": "development desktop, 1 thread, ONNX Runtime CPU"
+  },
+  "history": {
+    "accuracy": [
+      0.6975,
+      0.7879,
+      0.8065,
+      0.8118,
+      0.8783,
+      0.8863,
+      0.8916,
+      0.9149,
+      0.9322,
+      0.9461,
+      0.9315,
+      0.9448,
+      0.9368,
+      0.9588,
+      0.9594,
+      0.9588,
+      0.9621,
+      0.9614,
+      0.9568,
+      0.9727,
+      0.9721,
+      0.9741,
+      0.9741,
+      0.9741,
+      0.9701,
+      0.9801,
+      0.9814,
+      0.9807,
+      0.9854,
+      0.9854
+    ],
+    "val_accuracy": [
+      0.517,
+      0.7623,
+      0.7546,
+      0.7037,
+      0.8272,
+      0.6836,
+      0.7531,
+      0.7546,
+      0.7917,
+      0.9383,
+      0.8488,
+      0.7377,
+      0.8025,
+      0.9691,
+      0.9753,
+      0.8904,
+      0.9321,
+      0.9522,
+      0.9552,
+      0.9738,
+      0.912,
+      0.9722,
+      0.946,
+      0.9707,
+      0.9722,
+      0.9336,
+      0.9722,
+      0.9676,
+      0.9645,
+      0.966
+    ],
+    "loss": [
+      0.8591,
+      0.6421,
+      0.5687,
+      0.5486,
+      0.3692,
+      0.3404,
+      0.3155,
+      0.2719,
+      0.2114,
+      0.1969,
+      0.204,
+      0.2022,
+      0.1809,
+      0.1349,
+      0.1217,
+      0.1287,
+      0.1368,
+      0.1283,
+      0.1249,
+      0.0861,
+      0.0969,
+      0.0788,
+      0.0817,
+      0.0826,
+      0.0881,
+      0.0747,
+      0.0665,
+      0.0611,
+      0.0526,
+      0.058
+    ],
+    "val_loss": [
+      1.1009,
+      0.5968,
+      0.6505,
+      0.6936,
+      0.4278,
+      0.9628,
+      0.61,
+      0.5261,
+      0.4938,
+      0.2697,
+      0.4124,
+      0.6461,
+      0.5219,
+      0.1233,
+      0.0958,
+      0.3398,
+      0.2327,
+      0.1527,
+      0.1215,
+      0.1025,
+      0.2216,
+      0.1104,
+      0.1752,
+      0.1028,
+      0.0888,
+      0.1896,
+      0.087,
+      0.0981,
+      0.1143,
+      0.1163
+    ]
+  }
+}

@@ -316,5 +316,13 @@
       "Potato___Late_blight": 152,
       "Potato___healthy": 20
     }
+  },
+  "shortcut_test": {
+    "leaf_removed_accuracy": 0.6049382716049383,
+    "majority_class_share": 0.4691358024691358,
+    "new_background_accuracy": 0.7438271604938271,
+    "heatmap_share_on_leaf": 0.4913085579274245,
+    "leaf_share_of_image": 0.5400721036173679,
+    "photos_with_a_heatmap": 324
   }
 }

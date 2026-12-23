@@ -1,0 +1,27 @@
+{
+  "keras_file": "model.keras",
+  "keras_sha256": "b153346a50e235ff86dd98d2f667d228441d30dffe1ff61c907fe6506811f018",
+  "keras_bytes": 1368106,
+  "onnx_sha256": "a849f34c857ecc09f58edafa8ac466224d5b8e31d396e45ec385a34814c315d7",
+  "onnx_bytes": 1290173,
+  "parameters": 323243,
+  "input_shape": [
+    null,
+    180,
+    180,
+    3
+  ],
+  "output_shape": [
+    null,
+    3
+  ],
+  "verified_with": {
+    "tensorflow": "2.22.1",
+    "keras": "3.16.0"
+  },
+  "resize_max_abs_error_0_255": 0.0,
+  "parity_images": 2152,
+  "probability_max_abs_error": 1.1920928955078125e-06,
+  "label_agreement": 1.0,
+  "gradcam_max_abs_error": 9.5367431640625e-07
+}

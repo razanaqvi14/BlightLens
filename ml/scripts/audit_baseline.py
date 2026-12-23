@@ -23,6 +23,7 @@ from PIL import Image
 from potato_ml.dataset import load_index, split_indices
 from potato_ml.metrics import summarise
 from potato_ml.runtime import REPORT_DIR, load_image, predict
+from potato_ml.shortcut import shortcut_report
 
 
 def pillow_resize(path: Path) -> np.ndarray:
@@ -55,6 +56,9 @@ def main() -> None:
             test = split_indices(data)["test"]
             report["same_test_leaves_as_retrained_model"] = summarise(
                 probabilities[test], data.labels[test]
+            )
+            report["shortcut_test"] = shortcut_report(
+                args.model, [data.paths[i] for i in test], data.labels[test], load_image
             )
         summary = report["variants"][name]
         print(

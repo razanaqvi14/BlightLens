@@ -1,0 +1,10 @@
+# Training, export and evaluation. Never installed on the server.
+# Python 3.12
+tensorflow==2.22.1
+keras==3.16.0
+onnx==1.24.0
+onnxruntime==1.32.0
+scipy==1.18.1
+scikit-learn==1.10.0
+numpy==2.5.5
+pillow==13.0.0

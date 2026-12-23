@@ -34,7 +34,7 @@ INPUT = 180
 
 def autograd_cam(layers: list, batch: np.ndarray) -> np.ndarray:
     """Textbook Grad-CAM on the logits, used only as the reference for the ONNX branch."""
-    last = max(i for i, layer in enumerate(layers) if type(layer).__name__ == "Conv2D")
+    last = max(i for i, layer in enumerate(layers) if type(layer).__name__ in ("Conv2D", "ReLU"))
     x = tf.constant(batch)
     for layer in layers[: last + 1]:
         x = layer(x, training=False) if type(layer).__name__ == "Dropout" else layer(x)
