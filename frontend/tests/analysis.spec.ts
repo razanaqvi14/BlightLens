@@ -132,9 +132,27 @@ test("waits for a sleeping server and then continues on its own", async ({ page 
   await expect(page.getByText("The analysis server is waking up")).toBeVisible();
   await chooseLeaf(page);
   await page.getByRole("button", { name: "Analyse this leaf" }).click();
-  await expect(page.getByText("Waiting for the analysis server")).toBeVisible();
+  await expect(page.getByText("Waiting for the analysis server", { exact: true })).toBeVisible();
   awake = true;
   await expect(page.getByTestId("verdict")).toHaveText("Late blight", { timeout: 10_000 });
+});
+
+test("a check that got stuck during the wake-up does not hold up the analysis", async ({
+  page,
+}) => {
+  let checks = 0;
+  await mockApi(page, {
+    ready: async (route) => {
+      checks += 1;
+      if (checks > 1) await json(route, 200, { status: "ready" }); // the first one never answers
+    },
+  });
+  await page.goto("/analyze/");
+  await chooseLeaf(page);
+  await page.getByRole("button", { name: "Analyse this leaf" }).click();
+  await expect(page.getByText("Starting it usually takes about a minute")).toBeVisible();
+  await expect(page.getByText(/Waiting for [2-9] s/)).toBeVisible();
+  await expect(page.getByTestId("verdict")).toHaveText("Late blight", { timeout: 20_000 });
 });
 
 test("reports an unreachable server and offers a retry", async ({ page }) => {

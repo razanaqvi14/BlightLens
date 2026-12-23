@@ -6,6 +6,7 @@ import { Dropzone } from "@/components/analysis/dropzone";
 import { HistoryList } from "@/components/analysis/history-list";
 import { ResultView } from "@/components/analysis/result-view";
 import { StatusNote } from "@/components/analysis/status-note";
+import { WakeProgress } from "@/components/analysis/wake-progress";
 import { Button } from "@/components/ui/button";
 import { useAnalysis, type AnalysisState } from "@/hooks/use-analysis";
 import { useBackendStatus } from "@/hooks/use-backend-status";
@@ -93,17 +94,13 @@ export function Analyser() {
                 <p role="status" className="mt-4 min-h-7 font-semibold">
                   {progressText(state)}
                 </p>
-                {busy && (
+                {state.step === "waking" && <WakeProgress />}
+                {busy && state.step !== "waking" && (
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-mist" aria-hidden>
                     <div
                       className="h-full rounded-full bg-leaf transition-[width]"
                       style={{
-                        width:
-                          state.step === "uploading"
-                            ? `${state.progress * 100}%`
-                            : state.step === "analysing"
-                              ? "100%"
-                              : "4%",
+                        width: state.step === "uploading" ? `${state.progress * 100}%` : "100%",
                       }}
                     />
                   </div>

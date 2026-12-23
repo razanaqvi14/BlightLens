@@ -6,6 +6,9 @@ import { isBackendReady } from "@/lib/api";
 export type BackendStatus = "checking" | "waking" | "ready" | "unavailable";
 
 const GIVE_UP_AFTER_MS = 180_000;
+// Short, because a request that got stuck while the server started must not hold up the page.
+const CHECK_TIMEOUT_MS = 12_000;
+const PAUSE_MS = 2_000;
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
@@ -23,9 +26,13 @@ export function useBackendStatus() {
       const slow = setTimeout(() => update("waking"), 2500);
       const deadline = Date.now() + GIVE_UP_AFTER_MS;
       let ready = false;
-      while (mounted.current && !(ready = await isBackendReady(75_000)) && Date.now() < deadline) {
+      while (
+        mounted.current &&
+        !(ready = await isBackendReady(CHECK_TIMEOUT_MS)) &&
+        Date.now() < deadline
+      ) {
         update("waking");
-        await pause(3000);
+        await pause(PAUSE_MS);
       }
       clearTimeout(slow);
       update(ready ? "ready" : "unavailable");
